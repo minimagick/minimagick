@@ -205,7 +205,7 @@ module MiniMagick
       self << "("
       args.each do |value|
         case value
-        when Hash   then value.each { |key, value| send(key, *value) }
+        when Hash   then value.each { |key, value| add_option(key, *value) }
         when String then self << value
         end
       end
@@ -278,13 +278,16 @@ module MiniMagick
     #   mogrify.command.join(" ") # => "mogrify -adaptive-blur ... -foo-bar"
     #
     def method_missing(name, *args)
-      option = "-#{name.to_s.tr('_', '-')}"
-      self << option
-      self.merge!(args)
-      self
+      add_option(name, *args)
     end
 
     private
+
+    def add_option(name, *args)
+      self << "-#{name.to_s.tr('_', '-')}"
+      self.merge!(args)
+      self
+    end
 
     # Prevents #method_missing from handling this hook, which JRuby calls on
     # #inspect even when the object doesn't respond to it. Returning nil keeps

@@ -135,6 +135,11 @@ RSpec.describe MiniMagick::Tool do
       subject.stack({ foo: "bar", a: ["b", "c"] }, "foo.gif")
       expect(subject.args).to eq %W[( -foo bar -a b c foo.gif )]
     end
+
+    it "treats hash keys as options, not methods" do
+      subject.stack({ system: "echo", instance_eval: "1", clone: 0 })
+      expect(subject.args).to eq %W[( -system echo -instance-eval 1 -clone 0 )]
+    end
   end
 
   describe "#clone" do
