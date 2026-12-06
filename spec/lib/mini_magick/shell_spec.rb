@@ -61,7 +61,8 @@ RSpec.describe MiniMagick::Shell do
       expect(status).to eq 1
     end
 
-    it "lets the command inherit the file descriptors listed in :inherit_fds" do
+    it "lets the command inherit the file descriptors listed in :inherit_fds",
+       skip: RUBY_PLATFORM.include?("darwin") && "ImageMagick on macOS can't write output to /dev/fd/N" do
       output_path = random_path
 
       File.open(image_path(:jpg), "rb") do |jpg|
