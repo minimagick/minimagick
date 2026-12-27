@@ -227,6 +227,15 @@ RSpec.describe MiniMagick::Image do
       expect(subject.type).to eq "PNG"
     end
 
+    it "doesn't modify the path given to .new" do
+      path = subject.path.dup.freeze
+      image = described_class.new(path)
+      image.format("png")
+
+      expect(File.extname(image.path)).to eq ".png"
+      expect(File.extname(path)).to eq ".jpg"
+    end
+
     it "deletes the previous tempfile" do
       old_path = subject.path.dup
       subject.format('png')

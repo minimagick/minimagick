@@ -146,7 +146,7 @@ module MiniMagick
     #   is called.
     #
     def initialize(input_path, tempfile = nil, &block)
-      @path = input_path.to_s
+      @path = input_path.to_s.dup
       @tempfile = tempfile
       @info = MiniMagick::Image::Info.new(@path)
 
