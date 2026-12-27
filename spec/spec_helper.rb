@@ -1,3 +1,5 @@
+Warning[:deprecated] = true if defined?(Warning) && Warning.respond_to?(:[]=)
+
 require "bundler/setup"
 require "mini_magick"
 
