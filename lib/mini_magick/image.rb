@@ -438,8 +438,8 @@ module MiniMagick
         File.delete(path) unless path == new_path || layer?
       end
 
-      path.replace new_path
-      @info.clear
+      @path = new_path
+      @info = MiniMagick::Image::Info.new(@path)
 
       self
     rescue MiniMagick::Invalid, MiniMagick::Error => e
