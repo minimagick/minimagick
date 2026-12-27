@@ -50,6 +50,13 @@ RSpec.describe MiniMagick::Image do
       expect(image.type).to eq 'JPEG'
       expect(image.dimensions).to eq dimensions
     end
+
+    it "returns an image backed by its own tempfile" do
+      image = described_class.import_pixels(blob, *dimensions, depth, map)
+
+      expect(image.path).to eq image.tempfile.path
+      expect(File.extname(image.path)).to eq ".png"
+    end
   end
 
   describe ".open" do

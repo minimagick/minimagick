@@ -50,19 +50,21 @@ module MiniMagick
     #
     def self.import_pixels(blob, columns, rows, depth, map, format = 'png')
       # Create an image object with the raw pixel data string:
-      read(blob, ".dat").tap do |image|
-        output_path = image.path.sub(/\.\w+$/, ".#{format}")
-        # Use ImageMagick to convert the raw data file to an image file of the
-        # desired format:
-        MiniMagick.convert do |convert|
-          convert.size "#{columns}x#{rows}"
-          convert.depth depth
-          convert << "#{map}:#{image.path}"
-          convert << output_path
-        end
+      raw_image = read(blob, ".dat")
+      output_tempfile = MiniMagick::Utilities.tempfile(".#{format}")
 
-        image.path.replace output_path
+      # Use ImageMagick to convert the raw data file to an image file of the
+      # desired format:
+      MiniMagick.convert do |convert|
+        convert.size "#{columns}x#{rows}"
+        convert.depth depth
+        convert << "#{map}:#{raw_image.path}"
+        convert << output_tempfile.path
       end
+
+      new(output_tempfile.path, output_tempfile)
+    ensure
+      raw_image.destroy! if raw_image
     end
 
     ##
